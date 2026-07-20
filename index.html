@@ -1,0 +1,1160 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeGether 人生聚聚</title>
+<style>
+  :root {
+    --coral: #FF5A5F;
+    --coral-2: #FF6B4A;
+    --coral-ink: #E23B49;
+
+    --biz: #2B4C7E;
+    --wealth: #10B981;
+    --family: #F59E0B;
+    --rel: #EC4899;
+    --health: #14B8A6;
+
+    --paper: #FBF8F6;
+    --card: #FFFFFF;
+    --ink: #1F2430;
+    --ink-2: #5B6272;
+    --ink-3: #8A91A0;
+    --line: #ECE7E3;
+    --line-2: #F3EFEC;
+    --shadow-sm: 0 1px 2px rgba(31,36,48,.06), 0 1px 3px rgba(31,36,48,.05);
+    --shadow-md: 0 6px 16px rgba(31,36,48,.09), 0 2px 6px rgba(31,36,48,.05);
+    --shadow-lg: 0 24px 60px rgba(31,36,48,.18);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --header-h: 128px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14161C;
+      --card: #1C1F27;
+      --ink: #F1F2F5;
+      --ink-2: #AAB0BE;
+      --ink-3: #7B8291;
+      --line: #2A2E38;
+      --line-2: #232730;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+      --shadow-md: 0 8px 22px rgba(0,0,0,.5);
+      --shadow-lg: 0 24px 60px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #FBF8F6; --card: #FFFFFF; --ink: #1F2430; --ink-2: #5B6272; --ink-3: #8A91A0;
+    --line: #ECE7E3; --line-2: #F3EFEC;
+    --shadow-sm: 0 1px 2px rgba(31,36,48,.06), 0 1px 3px rgba(31,36,48,.05);
+    --shadow-md: 0 6px 16px rgba(31,36,48,.09), 0 2px 6px rgba(31,36,48,.05);
+    --shadow-lg: 0 24px 60px rgba(31,36,48,.18);
+  }
+  :root[data-theme="dark"] {
+    --paper: #14161C; --card: #1C1F27; --ink: #F1F2F5; --ink-2: #AAB0BE; --ink-3: #7B8291;
+    --line: #2A2E38; --line-2: #232730;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+    --shadow-md: 0 8px 22px rgba(0,0,0,.5);
+    --shadow-lg: 0 24px 60px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, select { font-family: inherit; }
+  a { color: inherit; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { max-width: 1360px; margin: 0 auto; padding: 0 22px; }
+
+  .bar-top {
+    display: flex; align-items: center; gap: 16px;
+    height: 64px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--coral), var(--coral-2));
+    display: grid; place-items: center; color: #fff; box-shadow: 0 4px 12px rgba(255,90,95,.4);
+  }
+  .logo-name { font-weight: 800; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; }
+  .logo-name b { color: var(--coral-ink); }
+
+  .search-wrap {
+    flex: 1; display: flex; align-items: center; gap: 8px;
+    max-width: 640px; margin: 0 auto;
+  }
+  .search-box {
+    flex: 1; display: flex; align-items: center; gap: 9px;
+    background: var(--paper); border: 1.5px solid var(--line);
+    border-radius: 999px; padding: 0 14px; height: 42px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-box:focus-within { border-color: var(--coral); box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 14%, transparent); }
+  .search-box input { border: none; background: none; outline: none; flex: 1; color: var(--ink); font-size: 14.5px; min-width: 0; }
+  .search-box input::placeholder { color: var(--ink-3); }
+  .filter-select {
+    height: 42px; border: 1.5px solid var(--line); background: var(--card);
+    border-radius: 999px; padding: 0 32px 0 14px; color: var(--ink-2); font-size: 13.5px;
+    appearance: none; cursor: pointer; white-space: nowrap;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238A91A0' stroke-width='2' stroke-linecap='round'><path d='M4 6l4 4 4-4'/></svg>");
+    background-repeat: no-repeat; background-position: right 11px center;
+  }
+  .filter-select:hover { border-color: var(--ink-3); }
+
+  .user-zone { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: linear-gradient(135deg, var(--coral), var(--coral-2));
+    color: #fff; font-weight: 700; font-size: 14px;
+    padding: 0 16px; height: 42px; border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(255,90,95,.34);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(255,90,95,.44); }
+  .btn-cta:active { transform: translateY(0); }
+
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center;
+    color: var(--ink-2); position: relative; transition: background .15s, color .15s;
+    border: 1.5px solid var(--line);
+  }
+  .icon-btn:hover { background: var(--paper); color: var(--ink); }
+  .badge-dot {
+    position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--coral); border: 2px solid var(--card);
+  }
+  .avatar-btn {
+    width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px;
+    border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--line);
+  }
+
+  /* ---------- Category tabs ---------- */
+  .bar-cats {
+    display: flex; align-items: center; gap: 8px;
+    height: 62px; overflow-x: auto; scrollbar-width: none;
+  }
+  .bar-cats::-webkit-scrollbar { display: none; }
+  .cat-tab {
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    color: var(--ink-2); border: 1.5px solid transparent;
+    transition: all .15s; flex-shrink: 0;
+  }
+  .cat-tab .ic { font-size: 15px; line-height: 1; }
+  .cat-tab:hover { background: var(--paper); color: var(--ink); }
+  .cat-tab[aria-pressed="true"] {
+    color: #fff; border-color: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+  .cat-tab[data-cat="all"][aria-pressed="true"] { background: var(--ink); }
+  .cat-tab[data-cat="business"][aria-pressed="true"] { background: var(--biz); }
+  .cat-tab[data-cat="wealth"][aria-pressed="true"] { background: var(--wealth); }
+  .cat-tab[data-cat="family"][aria-pressed="true"] { background: var(--family); }
+  .cat-tab[data-cat="relationships"][aria-pressed="true"] { background: var(--rel); }
+  .cat-tab[data-cat="health"][aria-pressed="true"] { background: var(--health); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 1360px; margin: 0 auto; padding: calc(var(--header-h) + 22px) 22px 80px; }
+
+  /* Hero */
+  .hero {
+    position: relative; border-radius: 28px; overflow: hidden;
+    padding: 46px 44px; margin-bottom: 34px; color: #fff;
+    min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(120deg, #FF6B4A, #FF5A5F 55%, #E23B49);
+  }
+  .hero::after {
+    content:""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(520px 320px at 88% -10%, rgba(255,255,255,.28), transparent 60%),
+      radial-gradient(400px 300px at 12% 120%, rgba(0,0,0,.16), transparent 60%);
+  }
+  .hero-eyebrow {
+    position: relative; z-index: 1; font-size: 13px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; opacity: .92; margin-bottom: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .hero h1 {
+    position: relative; z-index: 1; margin: 0; font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; max-width: 16ch;
+  }
+  .hero p { position: relative; z-index: 1; margin: 14px 0 0; font-size: 16px; opacity: .94; max-width: 44ch; }
+  .hero-chips { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+  .hero-chip {
+    background: rgba(255,255,255,.18); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.28); padding: 7px 13px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; transition: background .15s;
+  }
+  .hero-chip:hover { background: rgba(255,255,255,.3); }
+
+  .layout { display: grid; grid-template-columns: minmax(0,1fr) 316px; gap: 34px; align-items: start; }
+
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
+  .section-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+  .section-head .count { color: var(--ink-3); font-size: 14px; font-weight: 500; }
+  .active-filter { color: var(--coral-ink); font-weight: 700; }
+
+  /* Event grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer;
+    transition: transform .16s, box-shadow .16s, border-color .16s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--line) 40%, var(--coral) 30%); }
+
+  .cover { position: relative; height: 152px; overflow: hidden; }
+  .cover-art { position: absolute; inset: 0; }
+  .cover-art::after {
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(120px 90px at 78% 18%, rgba(255,255,255,.35), transparent 60%),
+                linear-gradient(180deg, transparent 40%, rgba(0,0,0,.28));
+  }
+  .cover-emoji {
+    position: absolute; right: 14px; bottom: 12px; font-size: 42px; opacity: .9;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); z-index: 1;
+  }
+  .cat-badge {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,.94); color: var(--ink); backdrop-filter: blur(4px);
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,.14);
+  }
+  .cat-badge .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .status-badge {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(16,185,129,.95); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  }
+  .status-badge.full { background: rgba(120,126,140,.95); }
+  .status-badge.soon { background: rgba(245,158,11,.96); }
+
+  .card-body { padding: 26px 16px 16px; position: relative; display: flex; flex-direction: column; flex: 1; }
+  .host-row {
+    position: absolute; top: -18px; left: 16px; right: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .host-av {
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    color: #fff; font-weight: 700; font-size: 14px; flex-shrink: 0;
+    border: 3px solid var(--card); box-shadow: var(--shadow-sm);
+  }
+  .host-meta { display: flex; flex-direction: column; line-height: 1.2; padding-top: 14px; }
+  .host-name { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .host-rating { font-size: 12px; color: var(--ink-3); display: inline-flex; align-items: center; gap: 3px; }
+  .host-rating .star { color: #F5A623; }
+
+  .card h3 {
+    margin: 6px 0 12px; font-size: 16.5px; font-weight: 800; letter-spacing: -.01em;
+    line-height: 1.32; text-wrap: balance;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 44px;
+  }
+  .detail-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+  .detail-row { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--ink-2); }
+  .detail-row svg { flex-shrink: 0; color: var(--ink-3); }
+  .detail-row .price-free { color: var(--wealth); font-weight: 700; }
+  .detail-row .price-paid { color: var(--ink); font-weight: 700; }
+  .online-tag {
+    font-size: 11px; font-weight: 700; color: var(--health);
+    background: color-mix(in srgb, var(--health) 14%, transparent);
+    padding: 1px 7px; border-radius: 6px; margin-left: 2px;
+  }
+
+  .progress-block { margin-top: auto; }
+  .progress-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+  .joined-avatars { display: flex; align-items: center; }
+  .joined-avatars .ja {
+    width: 24px; height: 24px; border-radius: 50%; margin-left: -7px;
+    border: 2px solid var(--card); display: grid; place-items: center;
+    color: #fff; font-size: 10px; font-weight: 700;
+  }
+  .joined-avatars .ja:first-child { margin-left: 0; }
+  .joined-avatars .more {
+    background: var(--line); color: var(--ink-2);
+  }
+  .progress-count { font-size: 12.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .progress-count b { color: var(--coral-ink); }
+  .bar { height: 6px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 999px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+  .card-cta {
+    margin-top: 14px; width: 100%; height: 40px; border-radius: 12px;
+    font-weight: 700; font-size: 14px; transition: filter .15s, opacity .15s;
+    color: #fff;
+  }
+  .card-cta:hover { filter: brightness(1.06); }
+  .card-cta.is-full { background: var(--line) !important; color: var(--ink-3); cursor: not-allowed; }
+
+  /* Empty state */
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 70px 20px; color: var(--ink-3);
+    border: 2px dashed var(--line); border-radius: var(--radius);
+  }
+  .empty .big { font-size: 44px; margin-bottom: 10px; }
+  .empty h3 { color: var(--ink-2); margin: 0 0 6px; font-size: 17px; }
+
+  /* Sidebar */
+  aside { display: flex; flex-direction: column; gap: 22px; position: sticky; top: calc(var(--header-h) + 22px); }
+  .widget { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+  .widget h4 { margin: 0 0 15px; font-size: 15px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .widget h4 .em { font-size: 16px; }
+
+  .host-item { display: flex; align-items: center; gap: 11px; padding: 9px 0; }
+  .host-item + .host-item { border-top: 1px solid var(--line-2); }
+  .host-item .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+  .host-item .info { flex: 1; min-width: 0; }
+  .host-item .nm { font-size: 14px; font-weight: 700; }
+  .host-item .role { font-size: 12px; color: var(--ink-3); }
+  .host-item .rt { font-size: 13px; font-weight: 700; color: #F5A623; display: flex; align-items: center; gap: 3px; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13px; font-weight: 600; color: var(--ink-2);
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all .14s;
+  }
+  .tag:hover { border-color: var(--coral); color: var(--coral-ink); background: color-mix(in srgb, var(--coral) 8%, var(--paper)); }
+
+  .link-list { display: flex; flex-direction: column; gap: 2px; }
+  .link-list a { display: flex; align-items: center; gap: 10px; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; font-size: 14px; color: var(--ink-2); text-decoration: none; transition: background .14s, color .14s; }
+  .link-list a:hover { background: var(--paper); color: var(--ink); }
+  .link-list a svg { color: var(--coral); }
+  .link-list a .chev { margin-left: auto; color: var(--ink-3); }
+
+  /* ---------- Modals ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 60; background: rgba(20,22,28,.55);
+    backdrop-filter: blur(4px); display: grid; place-items: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    background: var(--card); border-radius: 24px; box-shadow: var(--shadow-lg);
+    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    transform: translateY(14px) scale(.98); transition: transform .22s cubic-bezier(.2,.8,.3,1);
+    border: 1px solid var(--line);
+  }
+  .overlay.open .modal { transform: none; }
+  .modal-detail { max-width: 620px; }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.9);
+    color: #333; display: grid; place-items: center; box-shadow: var(--shadow-sm);
+  }
+  .modal-close:hover { background: #fff; }
+
+  .modal-pad { padding: 26px; }
+  .modal h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .modal .sub { color: var(--ink-3); font-size: 14px; margin: 0 0 20px; }
+
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+  .field input, .field textarea, .field select {
+    width: 100%; border: 1.5px solid var(--line); background: var(--paper);
+    border-radius: 12px; padding: 11px 13px; font-size: 14.5px; color: var(--ink); outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--coral); box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 12%, transparent); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .cat-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  .cat-pick {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 13px 6px; border-radius: 14px; border: 1.5px solid var(--line);
+    background: var(--paper); transition: all .14s;
+  }
+  .cat-pick .em { font-size: 22px; }
+  .cat-pick .lb { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .cat-pick:hover { border-color: var(--ink-3); }
+  .cat-pick[aria-pressed="true"] { color: #fff; border-color: transparent; box-shadow: var(--shadow-sm); }
+  .cat-pick[aria-pressed="true"] .lb { color: #fff; }
+  .cat-pick[data-cat="business"][aria-pressed="true"] { background: var(--biz); }
+  .cat-pick[data-cat="wealth"][aria-pressed="true"] { background: var(--wealth); }
+  .cat-pick[data-cat="family"][aria-pressed="true"] { background: var(--family); }
+  .cat-pick[data-cat="relationships"][aria-pressed="true"] { background: var(--rel); }
+  .cat-pick[data-cat="health"][aria-pressed="true"] { background: var(--health); }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 22px; }
+  .btn-ghost { flex: 1; height: 46px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: 14.5px; color: var(--ink-2); transition: background .14s; }
+  .btn-ghost:hover { background: var(--paper); }
+  .btn-primary { flex: 1.6; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--coral), var(--coral-2)); color: #fff; font-weight: 700; font-size: 14.5px; box-shadow: 0 6px 16px rgba(255,90,95,.32); transition: transform .12s; }
+  .btn-primary:hover { transform: translateY(-1px); }
+
+  /* Detail modal */
+  .detail-cover { height: 190px; position: relative; }
+  .detail-cover .cover-emoji { font-size: 58px; }
+  .detail-host { display: flex; align-items: center; gap: 13px; margin: 22px 0; padding: 14px; background: var(--paper); border-radius: 14px; }
+  .detail-host .av { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 19px; flex-shrink: 0; }
+  .detail-host .nm { font-weight: 800; font-size: 16px; }
+  .detail-host .role { font-size: 13px; color: var(--ink-3); }
+  .detail-host .rt { margin-left: auto; text-align: right; }
+  .detail-host .rt b { font-size: 17px; color: #F5A623; font-variant-numeric: tabular-nums; }
+  .detail-host .rt small { display: block; color: var(--ink-3); font-size: 11px; }
+
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .detail-info { display: flex; align-items: center; gap: 11px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; }
+  .detail-info .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+  .detail-info .k { font-size: 11px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .detail-info .v { font-size: 14.5px; font-weight: 700; }
+  .detail-desc { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
+
+  .detail-progress { margin: 22px 0; }
+  .sticky-apply { position: sticky; bottom: 0; background: var(--card); padding-top: 12px; margin-top: 6px; border-top: 1px solid var(--line-2); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--paper); padding: 13px 20px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; box-shadow: var(--shadow-lg); z-index: 80;
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast .tk { color: var(--wealth); }
+
+  /* Theme toggle */
+  .theme-toggle { }
+
+  /* ---------- Carousel ---------- */
+  .carousel { position: relative; border-radius: 28px; overflow: hidden; margin-bottom: 34px; box-shadow: var(--shadow-md); }
+  .carousel-track { display: flex; transition: transform .55s cubic-bezier(.5,0,.15,1); }
+  @media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
+  .slide {
+    position: relative; flex: 0 0 100%; min-height: 300px; color: #fff;
+    padding: 46px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    background: linear-gradient(120deg, #FF6B4A, #FF5A5F 55%, #E23B49);
+  }
+  .slide::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(520px 320px at 88% -10%, rgba(255,255,255,.26), transparent 60%),
+                radial-gradient(420px 320px at 8% 122%, rgba(0,0,0,.22), transparent 60%);
+  }
+  .slide > * { position: relative; z-index: 1; }
+  .slide .slide-cat {
+    font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    opacity: .95; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .slide h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; max-width: 16ch; }
+  .slide h2.slide-title { margin: 0; font-size: clamp(23px, 3.3vw, 35px); font-weight: 800; letter-spacing: -.02em; line-height: 1.16; text-wrap: balance; max-width: 19ch; }
+  .slide p { margin: 14px 0 0; font-size: 16px; opacity: .94; max-width: 44ch; }
+  .slide-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14.5px; font-weight: 600; opacity: .96; }
+  .slide-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .slide-cta {
+    margin-top: 22px; align-self: flex-start; background: rgba(255,255,255,.95); color: var(--ink);
+    font-weight: 700; font-size: 14.5px; padding: 11px 20px; border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.18); transition: transform .12s;
+  }
+  .slide-cta:hover { transform: translateY(-1px); }
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.22);
+    backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.35); color: #fff;
+    font-size: 24px; line-height: 1; display: grid; place-items: center; transition: background .15s;
+  }
+  .carousel-arrow:hover { background: rgba(255,255,255,.38); }
+  .carousel-arrow.prev { left: 16px; } .carousel-arrow.next { right: 16px; }
+  .carousel-dots { position: absolute; bottom: 16px; right: 24px; z-index: 3; display: flex; gap: 7px; }
+  .carousel-dots button { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.5); transition: all .25s; }
+  .carousel-dots button[aria-current="true"] { width: 22px; background: #fff; }
+
+  /* ---------- Detail mini-map ---------- */
+  .detail-map { margin: 6px 0 4px; }
+  .map-frame { position: relative; height: 152px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .map-frame canvas { width: 100%; height: 100%; display: block; }
+  .map-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); z-index: 2; filter: drop-shadow(0 3px 5px rgba(0,0,0,.32)); }
+  .pin-ring { position: absolute; left: 50%; bottom: 3px; width: 16px; height: 16px; border-radius: 50%; transform: translate(-50%, 50%); opacity: .55; animation: pinpulse 1.9s ease-out infinite; }
+  @keyframes pinpulse { 0% { transform: translate(-50%,50%) scale(.5); opacity:.6; } 100% { transform: translate(-50%,50%) scale(3.6); opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .pin-ring { animation: none; } }
+  .map-label { position: absolute; left: 12px; bottom: 12px; z-index: 2; background: var(--card); color: var(--ink); font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 6px; }
+  .map-online { height: 152px; border-radius: 14px; display: flex; align-items: center; gap: 16px; padding: 22px; color: #fff; position: relative; overflow: hidden; }
+  .map-online::after { content:""; position:absolute; inset:0; background: radial-gradient(200px 140px at 82% -20%, rgba(255,255,255,.28), transparent 60%); }
+  .map-online svg { position: relative; z-index: 1; flex-shrink: 0; opacity: .95; }
+  .map-online .mo-t { position: relative; z-index: 1; font-weight: 800; font-size: 17px; }
+  .map-online .mo-s { position: relative; z-index: 1; font-size: 13px; opacity: .92; margin-top: 2px; }
+
+  /* ---------- Success animation ---------- */
+  /* Visibility is driven purely by the .show class (no transition dependency);
+     the pop + confetti are enhancements that can never hide the content. */
+  #confetti-canvas { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+  .success-pop { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
+  .success-pop.show { visibility: visible; }
+  .success-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    box-shadow: var(--shadow-lg); padding: 34px 42px; text-align: center; max-width: 340px; margin: 20px;
+    opacity: 0; transform: scale(.85); pointer-events: auto;
+  }
+  .success-pop.show .success-card { opacity: 1; transform: scale(1); animation: popcard .34s cubic-bezier(.2,1.35,.4,1); }
+  @keyframes popcard { from { transform: scale(.82) translateY(12px); } to { transform: scale(1) translateY(0); } }
+  .check-circle { width: 74px; height: 74px; margin: 0 auto 14px; display: block; }
+  .check-circle circle { stroke: var(--wealth); stroke-width: 3; fill: none; }
+  .check-circle path { stroke: var(--wealth); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  @media (prefers-reduced-motion: reduce) { .success-pop.show .success-card { animation: none; } }
+  .success-title { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .success-sub { font-size: 14px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 940px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; flex-direction: row; flex-wrap: wrap; }
+    aside .widget { flex: 1; min-width: 260px; }
+  }
+  @media (max-width: 720px) {
+    :root { --header-h: 118px; }
+    .header-inner { padding: 0 14px; }
+    main { padding: calc(var(--header-h) + 16px) 14px 60px; }
+    .bar-top { height: 58px; gap: 10px; }
+    .logo-name { display: none; }
+    .search-wrap { order: 3; flex-basis: 100%; }
+    /* move search to its own row on mobile */
+    .bar-top { flex-wrap: wrap; height: auto; padding: 10px 0; }
+    .search-wrap { max-width: none; }
+    .filter-select { display: none; }
+    .user-zone .label-hide { display: none; }
+    .btn-cta { padding: 0 13px; }
+    .grid { grid-template-columns: 1fr; }
+    .slide { padding: 30px 24px 40px; min-height: 250px; }
+    .carousel-arrow { width: 36px; height: 36px; font-size: 20px; }
+    .carousel-arrow.prev { left: 8px; } .carousel-arrow.next { right: 8px; }
+    aside { flex-direction: column; }
+    .cat-picker { grid-template-columns: repeat(3, 1fr); }
+    .detail-grid { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+    :root { --header-h: 150px; }
+  }
+  @media (max-width: 420px) {
+    .cat-picker { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<header>
+  <div class="header-inner">
+    <div class="bar-top">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </div>
+        <div class="logo-name">Life<b>Gether</b> 人生聚聚</div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8A91A0" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input id="search" type="text" placeholder="搜尋活動、關鍵字或地點…" aria-label="搜尋" />
+        </div>
+        <select class="filter-select" id="f-city" aria-label="地點篩選">
+          <option value="">全部地點</option>
+          <option>台北市</option><option>新北市</option><option>台中市</option><option>高雄市</option><option value="線上">線上</option>
+        </select>
+        <select class="filter-select" id="f-price" aria-label="費用篩選">
+          <option value="">免費 / 付費</option>
+          <option value="free">免費</option><option value="paid">付費</option>
+        </select>
+      </div>
+
+      <div class="user-zone">
+        <button class="btn-cta" id="open-create">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="label-hide">發起活動</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="切換主題" title="切換淺色 / 深色">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="通知"><span class="badge-dot"></span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="avatar-btn" style="background:linear-gradient(135deg,#2B4C7E,#14B8A6)" aria-label="會員">凱</button>
+      </div>
+    </div>
+
+    <div class="bar-cats" id="cat-tabs" role="tablist"></div>
+  </div>
+</header>
+
+<main>
+  <section class="carousel" id="carousel" aria-label="精選活動輪播">
+    <div class="carousel-track" id="carousel-track"></div>
+    <button class="carousel-arrow prev" id="car-prev" aria-label="上一張">‹</button>
+    <button class="carousel-arrow next" id="car-next" aria-label="下一張">›</button>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <div class="section-head">
+        <h2 id="grid-title">全部活動</h2>
+        <span class="count" id="grid-count"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <aside>
+      <div class="widget">
+        <h4><span class="em">🌟</span> 優質主辦人推薦</h4>
+        <div id="top-hosts"></div>
+      </div>
+      <div class="widget">
+        <h4><span class="em">🔥</span> 熱門標籤</h4>
+        <div class="tag-cloud" id="hot-tags"></div>
+      </div>
+      <div class="widget">
+        <h4><span class="em">🔗</span> 快速連結</h4>
+        <div class="link-list">
+          <a href="#" onclick="return false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>社群守則<span class="chev">›</span></a>
+          <a href="#" onclick="return false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>主辦人實名認證<span class="chev">›</span></a>
+          <a href="#" onclick="return false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>活動通知設定<span class="chev">›</span></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- Create modal -->
+<div class="overlay" id="create-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="發起活動">
+    <div class="modal-pad">
+      <h2>發起新活動</h2>
+      <p class="sub">先選擇活動所屬的人生領域，再填寫細節。</p>
+
+      <div class="field">
+        <label>1 · 選擇領域</label>
+        <div class="cat-picker" id="cat-picker"></div>
+      </div>
+      <div class="field">
+        <label for="c-title">2 · 活動標題</label>
+        <input id="c-title" type="text" placeholder="例如：週末晨跑 × 河濱早餐會" />
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="c-date">日期時間</label><input id="c-date" type="text" placeholder="2026/08/15 14:00" /></div>
+        <div class="field"><label for="c-loc">地點</label><input id="c-loc" type="text" placeholder="台北市大安區 / 線上" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="c-max">人數上限</label><input id="c-max" type="number" min="2" value="6" /></div>
+        <div class="field"><label for="c-price">費用 (0 = 免費)</label><input id="c-price" type="number" min="0" value="0" /></div>
+      </div>
+      <div class="field"><label for="c-desc">活動說明</label><textarea id="c-desc" placeholder="介紹活動內容、對象與亮點…"></textarea></div>
+
+      <div class="modal-actions">
+        <button class="btn-ghost" data-close>取消</button>
+        <button class="btn-primary" id="submit-create">建立活動</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div class="overlay" id="detail-overlay">
+  <div class="modal modal-detail" role="dialog" aria-modal="true" aria-label="活動詳情">
+    <button class="modal-close" data-close aria-label="關閉">✕</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="tk">✓</span><span id="toast-msg"></span></div>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="success-pop" id="success-pop">
+  <div class="success-card">
+    <svg class="check-circle" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M14 27l8 8 16-17"/></svg>
+    <div class="success-title" id="success-title">報名成功！</div>
+    <div class="success-sub" id="success-sub">我們已通知主辦人，期待見到你 🎉</div>
+  </div>
+</div>
+
+<script>
+const CATS = {
+  all:           { label: '全部', em: '🧭', color: 'var(--ink)' },
+  business:      { label: '事業', em: '💼', color: '#2B4C7E', role: '職涯 / 創業' },
+  wealth:        { label: '財富', em: '💰', color: '#10B981', role: '投資 / 理財' },
+  family:        { label: '家庭', em: '🏡', color: '#F59E0B', role: '親子 / 生活' },
+  relationships: { label: '感情', em: '❤️', color: '#EC4899', role: '交友 / 經營' },
+  health:        { label: '健康', em: '🏋️', color: '#14B8A6', role: '運動 / 身心' },
+};
+const catColor = c => CATS[c].color;
+
+function avColor(name){
+  const p=[['#2B4C7E','#4C79B5'],['#10B981','#34D399'],['#F59E0B','#FBBF24'],['#EC4899','#F472B6'],['#14B8A6','#2DD4BF'],['#FF6B4A','#FF5A5F'],['#7C3AED','#A78BFA']];
+  let h=0; for(const ch of name) h=(h*31+ch.charCodeAt(0))>>>0;
+  const [a,b]=p[h%p.length]; return `linear-gradient(135deg,${a},${b})`;
+}
+const initial = n => n.replace(/[^一-龥A-Za-z]/g,'').slice(-1) || n[0] || '?';
+function coverArt(c){
+  const col = catColor(c);
+  return `linear-gradient(135deg, ${col}, color-mix(in srgb, ${col} 55%, #000))`;
+}
+
+const EVENTS = [
+  { id:'e1', title:'新創募資簡報實戰工作坊：打動投資人的 10 分鐘', category:'business', emoji:'📊',
+    host:{name:'林哲宇', role:'連續創業家', rating:4.9}, dateTime:'2026/08/12 19:00', location:'台北市信義區', isOnline:false,
+    price:800, cur:5, max:8, tags:['#創業交流','#簡報技巧','#募資'],
+    desc:'從實際募資經驗出發，手把手帶你打磨 pitch deck 的敘事結構、財務數字與問答攻防。現場模擬投資人提問，讓你在真正上場前先練過一輪。適合準備天使輪 / 種子輪的創辦人與早期團隊成員。' },
+  { id:'e2', title:'產品經理下班聚：AI 時代的 PM 生存法則', category:'business', emoji:'🤝',
+    host:{name:'Sara Chen', role:'資深產品經理', rating:4.8}, dateTime:'2026/08/20 20:00', location:'線上 Google Meet', isOnline:true,
+    price:0, cur:12, max:20, tags:['#職涯交流','#產品經理','#AI'],
+    desc:'一場輕鬆的線上交流，聊聊 GenAI 如何改變產品開發流程、PM 該培養哪些新能力。無主題限制，帶著你的問題來，一起交換不同產業的第一手經驗。' },
+  { id:'e3', title:'ETF 被動投資新手村：第一次配置就上手', category:'wealth', emoji:'📈',
+    host:{name:'王資本', role:'理財規劃顧問', rating:4.9}, dateTime:'2026/08/15 14:00', location:'台北市大安區', isOnline:false,
+    price:500, cur:6, max:6, tags:['#理財新手','#ETF','#資產配置'],
+    desc:'專為零基礎設計。用生活化的比喻拆解 ETF、指數化投資與資產配置觀念，現場示範如何用簡單的比例打造適合自己的第一個投資組合。不推銷任何金融商品。' },
+  { id:'e4', title:'現金流桌遊夜：在遊戲中練習財務思維', category:'wealth', emoji:'🎲',
+    host:{name:'Ariel Huang', role:'財務教練', rating:4.7}, dateTime:'2026/08/23 18:30', location:'台中市西區', isOnline:false,
+    price:350, cur:4, max:8, tags:['#理財新手','#桌遊','#被動收入'],
+    desc:'透過經典現金流桌遊，體驗收入、支出、負債與投資的動態關係。過程中教練會即時解說背後的財務原理，讓你把桌上的決策帶回真實人生。' },
+  { id:'e5', title:'親子共讀繪本工作坊：陪孩子愛上閱讀', category:'family', emoji:'📚',
+    host:{name:'陳美惠', role:'幼教老師', rating:5.0}, dateTime:'2026/08/16 10:00', location:'新北市板橋區', isOnline:false,
+    price:0, cur:7, max:10, tags:['#親子共讀','#育兒','#週末活動'],
+    desc:'適合 3–7 歲孩子與家長一同參加。老師帶領互動式說故事、簡單手作，並分享在家延伸共讀的實用技巧，讓閱讀成為親子最期待的日常時光。' },
+  { id:'e6', title:'家庭理財對話：和另一半聊錢不吵架', category:'family', emoji:'🏡',
+    host:{name:'Kevin Lo', role:'家庭諮商師', rating:4.8}, dateTime:'2026/08/28 19:30', location:'線上 Zoom', isOnline:true,
+    price:400, cur:9, max:12, tags:['#感情經營','#家庭','#溝通'],
+    desc:'金錢是伴侶間最常見的衝突來源。這場工作坊帶你認識彼此的金錢價值觀，練習非暴力溝通的對話框架，把「談錢」變成增進感情的契機。' },
+  { id:'e7', title:'單身派對 × 桌遊聯誼：自然互動不尷尬', category:'relationships', emoji:'🍷',
+    host:{name:'Momo Lin', role:'活動主理人', rating:4.6}, dateTime:'2026/08/17 18:00', location:'台北市中山區', isOnline:false,
+    price:600, cur:14, max:16, tags:['#感情經營','#聯誼','#交友'],
+    desc:'告別罐頭式自我介紹。透過精心設計的桌遊與分組任務，讓大家在合作中自然認識彼此。男女比例平衡，現場有主持人帶動氣氛，社恐也能輕鬆參與。' },
+  { id:'e8', title:'關係經營讀書會：《愛的五種語言》共讀', category:'relationships', emoji:'💌',
+    host:{name:'張心怡', role:'兩性作家', rating:4.9}, dateTime:'2026/08/25 20:00', location:'線上 Google Meet', isOnline:true,
+    price:0, cur:8, max:15, tags:['#感情經營','#讀書會','#自我成長'],
+    desc:'不論單身或有伴都適合。一起讀懂五種愛的語言，找出自己與重要他人的需求差異，並在小組討論中練習如何把理論用進日常關係裡。' },
+  { id:'e9', title:'週末河濱晨跑 × 咖啡早餐會', category:'health', emoji:'🏃',
+    host:{name:'阿凱教練', role:'跑步教練', rating:4.9}, dateTime:'2026/08/15 06:30', location:'台北市大稻埕河濱', isOnline:false,
+    price:0, cur:11, max:16, tags:['#週末健身','#跑步','#晨型人'],
+    desc:'5K 輕鬆配速，教練隨行調整動作與呼吸，新手完全不用擔心。跑完一起喝杯手沖、吃份早餐，用最健康的方式開啟週末。請自備水壺與跑鞋。' },
+  { id:'e10', title:'流動瑜伽 × 正念呼吸：釋放整週的壓力', category:'health', emoji:'🧘',
+    host:{name:'Nina Wu', role:'瑜伽老師', rating:5.0}, dateTime:'2026/08/22 09:30', location:'高雄市前鎮區', isOnline:false,
+    price:450, cur:6, max:12, tags:['#週末健身','#瑜伽','#正念'],
+    desc:'結合流動瑜伽序列與正念呼吸練習，適合各種程度。透過身體的伸展與覺察，幫助你放下焦慮、找回內在的穩定。現場提供瑜伽墊，穿著舒適即可。' },
+  { id:'e11', title:'副業變現實戰：把專長變成第二份收入', category:'wealth', emoji:'💡',
+    host:{name:'David Ko', role:'自由工作者', rating:4.7}, dateTime:'2026/08/30 14:00', location:'線上 Zoom', isOnline:true,
+    price:300, cur:18, max:25, tags:['#理財新手','#副業','#斜槓'],
+    desc:'分享從 0 到第一筆副業收入的完整路徑：如何定位技能、找到第一批客戶、定價與時間管理。內含多個真實案例拆解，適合想開展斜槓的上班族。' },
+  { id:'e12', title:'職場人脈拓展午餐會：跨產業交流', category:'business', emoji:'☕',
+    host:{name:'Grace Yang', role:'獵頭顧問', rating:4.8}, dateTime:'2026/08/19 12:00', location:'台北市信義區', isOnline:false,
+    price:550, cur:8, max:10, tags:['#職涯交流','#人脈','#跨產業'],
+    desc:'一頓午餐的時間，認識來自科技、金融、行銷等不同領域的專業工作者。由獵頭主持破冰與媒合，讓每位參加者都能帶走幾個有價值的新連結。' },
+];
+
+const HOT_TAGS = ['#創業交流','#理財新手','#週末健身','#感情經營','#親子共讀','#職涯交流','#正念','#副業'];
+const TOP_HOSTS = [
+  { name:'阿凱教練', role:'跑步教練 · 健康', rating:4.9, cat:'health' },
+  { name:'王資本', role:'理財規劃顧問 · 財富', rating:4.9, cat:'wealth' },
+  { name:'林哲宇', role:'連續創業家 · 事業', rating:4.9, cat:'business' },
+  { name:'張心怡', role:'兩性作家 · 感情', rating:4.9, cat:'relationships' },
+];
+
+let state = { cat:'all', q:'', city:'', price:'', createCat:null };
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const el = (t,c)=>{const e=document.createElement(t); if(c)e.className=c; return e;};
+
+/* ---- Category tabs ---- */
+function renderTabs(){
+  const wrap = $('#cat-tabs'); wrap.innerHTML='';
+  for(const [key,c] of Object.entries(CATS)){
+    const b = el('button','cat-tab');
+    b.dataset.cat = key;
+    b.setAttribute('aria-pressed', state.cat===key);
+    b.innerHTML = `<span class="ic">${c.em}</span>${c.label}`;
+    b.onclick = ()=>{ state.cat=key; renderTabs(); renderGrid(); };
+    wrap.appendChild(b);
+  }
+}
+
+/* ---- Carousel (brand + 5 featured) ---- */
+let carIndex = 0, carTimer = null, carSlides = [];
+function buildCarousel(){
+  const feat = ['business','wealth','family','relationships','health']
+    .map(c => EVENTS.find(e => e.category===c)).filter(Boolean);
+  carSlides = [{brand:true}, ...feat.map(e => ({event:e}))];
+  const track = $('#carousel-track'), dots = $('#carousel-dots');
+  track.innerHTML=''; dots.innerHTML='';
+
+  carSlides.forEach((s,i)=>{
+    const div = el('div');
+    if(s.brand){
+      div.className = 'slide brand';
+      div.innerHTML = `
+        <span class="hero-eyebrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.6 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+          LifeGether · 五大人生領域
+        </span>
+        <h1>找到你的同好圈，全方位升級你的人生</h1>
+        <p>事業、財富、家庭、感情、健康——在真實的聚會裡遇見對的人，一起成長。</p>
+        <div class="hero-chips"></div>`;
+      const chips = div.querySelector('.hero-chips');
+      for(const [key,c] of Object.entries(CATS)){
+        if(key==='all') continue;
+        const b = el('button','hero-chip'); b.innerHTML = `${c.em} ${c.label}`;
+        b.onclick = ()=>{ state.cat=key; renderTabs(); renderGrid(); document.querySelector('.layout').scrollIntoView({behavior:'smooth'}); };
+        chips.appendChild(b);
+      }
+    } else {
+      const e = s.event, col = catColor(e.category);
+      div.className = 'slide event';
+      div.style.background = `linear-gradient(120deg, ${col}, color-mix(in srgb, ${col} 60%, #000))`;
+      div.innerHTML = `
+        <span class="slide-cat">${CATS[e.category].em} ${CATS[e.category].label} · 精選活動</span>
+        <h2 class="slide-title">${e.title}</h2>
+        <div class="slide-meta">
+          <span>📅 ${e.dateTime}</span>
+          <span>📍 ${e.location}</span>
+          <span>⭐ ${e.host.rating.toFixed(1)} · ${e.host.name}</span>
+        </div>
+        <button class="slide-cta">查看活動 →</button>`;
+      div.querySelector('.slide-cta').onclick = ()=> openDetail(e);
+    }
+    track.appendChild(div);
+    const dot = el('button'); dot.setAttribute('aria-label', `第 ${i+1} 張`);
+    dot.onclick = ()=> goCar(i);
+    dots.appendChild(dot);
+  });
+  goCar(0);
+}
+function goCar(i){
+  carIndex = (i + carSlides.length) % carSlides.length;
+  $('#carousel-track').style.transform = `translateX(-${carIndex*100}%)`;
+  [...$('#carousel-dots').children].forEach((d,idx)=> d.setAttribute('aria-current', idx===carIndex));
+  restartCarTimer();
+}
+function restartCarTimer(){
+  if(reducedMotion) return;
+  clearInterval(carTimer);
+  carTimer = setInterval(()=> goCar(carIndex+1), 5200);
+}
+
+/* ---- Filtering ---- */
+function filtered(){
+  return EVENTS.filter(e=>{
+    if(state.cat!=='all' && e.category!==state.cat) return false;
+    if(state.city){ if(state.city==='線上'){ if(!e.isOnline) return false; } else if(!e.location.includes(state.city)) return false; }
+    if(state.price==='free' && e.price!==0) return false;
+    if(state.price==='paid' && e.price===0) return false;
+    if(state.q){
+      const q = state.q.toLowerCase();
+      const hay = (e.title+e.location+e.host.name+e.tags.join(' ')+e.desc).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function statusOf(e){
+  if(e.cur>=e.max) return {cls:'full', txt:'已額滿'};
+  if(e.cur/e.max>=0.75) return {cls:'soon', txt:'即將額滿'};
+  return {cls:'', txt:'報名中'};
+}
+
+function joinedHTML(e){
+  const shown = Math.min(e.cur,4);
+  let html='';
+  for(let i=0;i<shown;i++){
+    const nm = ['小明','阿華','Yuki','Leo','珊珊','Ben'][i%6];
+    html += `<span class="ja" style="background:${avColor(nm+i)}">${initial(nm)}</span>`;
+  }
+  if(e.cur>4) html += `<span class="ja more">+${e.cur-4}</span>`;
+  return html;
+}
+
+function priceHTML(e){
+  return e.price===0 ? `<span class="price-free">免費</span>` : `<span class="price-paid">$${e.price} TWD</span>`;
+}
+
+/* ---- Grid ---- */
+function renderGrid(){
+  const grid = $('#grid'); grid.innerHTML='';
+  const list = filtered();
+  const c = CATS[state.cat];
+  $('#grid-title').innerHTML = state.cat==='all' ? '全部活動'
+    : `${c.em} <span class="active-filter">${c.label}</span> 活動`;
+  $('#grid-count').textContent = `${list.length} 場聚會`;
+
+  if(!list.length){
+    grid.innerHTML = `<div class="empty"><div class="big">🔍</div><h3>找不到符合的活動</h3><div>試試調整分類、關鍵字或篩選條件</div></div>`;
+    return;
+  }
+
+  for(const e of list){
+    const st = statusOf(e);
+    const col = catColor(e.category);
+    const pct = Math.round(e.cur/e.max*100);
+    const card = el('article','card');
+    card.innerHTML = `
+      <div class="cover">
+        <div class="cover-art" style="background:${coverArt(e.category)}"></div>
+        <span class="cat-badge"><span class="dot" style="background:${col}"></span>${CATS[e.category].em} ${CATS[e.category].label}</span>
+        <span class="status-badge ${st.cls}">${st.txt}</span>
+        <span class="cover-emoji">${e.emoji}</span>
+      </div>
+      <div class="card-body">
+        <div class="host-row">
+          <div class="host-av" style="background:${avColor(e.host.name)}">${initial(e.host.name)}</div>
+          <div class="host-meta">
+            <span class="host-name">${e.host.name}</span>
+            <span class="host-rating"><span class="star">★</span>${e.host.rating.toFixed(1)} · ${e.host.role}</span>
+          </div>
+        </div>
+        <h3>${e.title}</h3>
+        <div class="detail-list">
+          <div class="detail-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>${e.dateTime}</div>
+          <div class="detail-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${e.location}${e.isOnline?'<span class="online-tag">線上</span>':''}</div>
+          <div class="detail-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2 0 0 1 5 0c0 1.5-2.5 1.5-2.5 2.5M14.5 14.5a2.5 2 0 0 1-5 0"/></svg>${priceHTML(e)}</div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-top">
+            <div class="joined-avatars">${joinedHTML(e)}</div>
+            <span class="progress-count"><b>${e.cur}</b>/${e.max} 人已報名</span>
+          </div>
+          <div class="bar"><span style="width:${pct}%;background:${col}"></span></div>
+          <button class="card-cta ${st.cls==='full'?'is-full':''}" style="${st.cls==='full'?'':'background:'+col}">
+            ${st.cls==='full'?'已額滿':'我要報名'}
+          </button>
+        </div>
+      </div>`;
+    card.onclick = (ev)=>{ if(ev.target.closest('.card-cta') && st.cls!=='full'){ ev.stopPropagation(); openDetail(e); return; } openDetail(e); };
+    grid.appendChild(card);
+  }
+}
+
+/* ---- Sidebar ---- */
+function renderSidebar(){
+  const th = $('#top-hosts'); th.innerHTML='';
+  for(const h of TOP_HOSTS){
+    const it = el('div','host-item');
+    it.innerHTML = `<div class="av" style="background:${avColor(h.name)}">${initial(h.name)}</div>
+      <div class="info"><div class="nm">${h.name}</div><div class="role">${h.role}</div></div>
+      <div class="rt"><span class="star" style="color:#F5A623">★</span>${h.rating}</div>`;
+    th.appendChild(it);
+  }
+  const tc = $('#hot-tags'); tc.innerHTML='';
+  for(const t of HOT_TAGS){
+    const b = el('button','tag'); b.textContent=t;
+    b.onclick = ()=>{ state.q = t; $('#search').value=t; renderGrid(); document.querySelector('.layout').scrollIntoView({behavior:'smooth'}); };
+    tc.appendChild(b);
+  }
+}
+
+/* ---- Detail modal ---- */
+function openDetail(e){
+  const col = catColor(e.category);
+  const st = statusOf(e);
+  const pct = Math.round(e.cur/e.max*100);
+  const mapHTML = e.isOnline
+    ? `<div class="detail-map"><div class="map-online" style="background:linear-gradient(120deg,${col},color-mix(in srgb,${col} 58%,#000))">
+         <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg>
+         <div><div class="mo-t">線上活動</div><div class="mo-s">${e.location} · 報名後提供會議連結</div></div>
+       </div></div>`
+    : `<div class="detail-map"><div class="map-frame">
+         <canvas class="map-canvas" id="mini-map" width="600" height="300"></canvas>
+         <div class="map-pin"><span class="pin-ring" style="background:${col}"></span>
+           <svg width="30" height="30" viewBox="0 0 24 24" fill="${col}" stroke="#fff" stroke-width="1.5"><path d="M12 22s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4" fill="#fff" stroke="none"/></svg>
+         </div>
+         <div class="map-label">📍 ${e.location}</div>
+       </div></div>`;
+  $('#detail-content').innerHTML = `
+    <div class="detail-cover cover">
+      <div class="cover-art" style="background:${coverArt(e.category)}"></div>
+      <span class="cat-badge"><span class="dot" style="background:${col}"></span>${CATS[e.category].em} ${CATS[e.category].label}</span>
+      <span class="status-badge ${st.cls}">${st.txt}</span>
+      <span class="cover-emoji">${e.emoji}</span>
+    </div>
+    <div class="modal-pad">
+      <h2 style="margin-top:4px">${e.title}</h2>
+      <div class="detail-host">
+        <div class="av" style="background:${avColor(e.host.name)}">${initial(e.host.name)}</div>
+        <div><div class="nm">${e.host.name}</div><div class="role">${e.host.role}</div></div>
+        <div class="rt"><b>★ ${e.host.rating.toFixed(1)}</b><small>主辦評價</small></div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-info"><div class="ic" style="background:color-mix(in srgb,${col} 15%,transparent);color:${col}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><div><div class="k">時間</div><div class="v">${e.dateTime}</div></div></div>
+        <div class="detail-info"><div class="ic" style="background:color-mix(in srgb,${col} 15%,transparent);color:${col}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><div class="k">地點</div><div class="v">${e.location}${e.isOnline?' · 線上':''}</div></div></div>
+        <div class="detail-info"><div class="ic" style="background:color-mix(in srgb,${col} 15%,transparent);color:${col}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/></svg></div><div><div class="k">費用</div><div class="v">${e.price===0?'免費':'$'+e.price+' TWD'}</div></div></div>
+        <div class="detail-info"><div class="ic" style="background:color-mix(in srgb,${col} 15%,transparent);color:${col}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="8" r="3.5"/><path d="M21 20v-2a4 4 0 0 0-3-3.8"/></svg></div><div><div class="k">名額</div><div class="v">${e.cur} / ${e.max} 人</div></div></div>
+      </div>
+      <h4 style="margin:0 0 10px;font-size:15px;font-weight:800">${e.isOnline ? '活動形式' : '活動地點'}</h4>
+      ${mapHTML}
+      <h4 style="margin:20px 0 8px;font-size:15px;font-weight:800">關於這場活動</h4>
+      <p class="detail-desc">${e.desc}</p>
+      <div class="detail-tags">${e.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="detail-progress">
+        <div class="progress-top" style="margin-bottom:8px">
+          <div class="joined-avatars">${joinedHTML(e)}</div>
+          <span class="progress-count"><b>${e.cur}</b>/${e.max} 人已報名 · 剩 ${Math.max(0,e.max-e.cur)} 位</span>
+        </div>
+        <div class="bar"><span style="width:${pct}%;background:${col}"></span></div>
+      </div>
+      <div class="sticky-apply">
+        <button class="btn-primary" style="width:100%;${st.cls==='full'?'background:var(--line);color:var(--ink-3);box-shadow:none;cursor:not-allowed':'background:'+col}" ${st.cls==='full'?'disabled':''} id="apply-btn">
+          ${st.cls==='full'?'活動已額滿':'申請報名 · '+(e.price===0?'免費':'$'+e.price)}
+        </button>
+      </div>
+    </div>`;
+  const applyBtn = $('#apply-btn');
+  if(applyBtn && st.cls!=='full'){
+    applyBtn.onclick = ()=>{ e.cur=Math.min(e.max,e.cur+1); closeOverlay($('#detail-overlay')); renderGrid(); celebrate(e); };
+  }
+  openOverlay($('#detail-overlay'));
+  if(!e.isOnline){ const mc = $('#mini-map'); if(mc) drawMiniMap(mc, e.location + e.id, col); }
+}
+
+/* ---- Location mini-map (procedural) ---- */
+function drawMiniMap(canvas, seedStr, pinColor){
+  const dark = document.documentElement.getAttribute('data-theme')==='dark'
+    || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const P = dark
+    ? {bg:'#20242E', road:'#333A47', park:'#28402F', water:'#1F394A', block:'#272C37'}
+    : {bg:'#EAEEF3', road:'#FFFFFF', park:'#D6EBD8', water:'#CDE4F0', block:'#DFE5EE'};
+  const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+  let s = 0; for(const ch of seedStr) s = (s*31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = ()=>{ s = (s*1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  ctx.fillStyle = P.bg; ctx.fillRect(0,0,W,H);
+  for(let i=0;i<15;i++){ ctx.fillStyle = P.block; ctx.fillRect(rnd()*W, rnd()*H, 28+rnd()*72, 22+rnd()*52); }
+  ctx.fillStyle = P.park;  ctx.fillRect(rnd()*W*.55, rnd()*H*.55, 80+rnd()*40, 60+rnd()*40);
+  ctx.fillStyle = P.water; ctx.fillRect(W*.4+rnd()*W*.4, rnd()*H*.4, 60, 130);
+  ctx.strokeStyle = P.road; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  for(let i=0;i<4;i++){ const y=(i+.5)*H/4+(rnd()-.5)*28; ctx.beginPath(); ctx.moveTo(-10,y); ctx.lineTo(W+10,y); ctx.stroke(); }
+  for(let i=0;i<5;i++){ const x=(i+.5)*W/5+(rnd()-.5)*28; ctx.beginPath(); ctx.moveTo(x,-10); ctx.lineTo(x,H+10); ctx.stroke(); }
+  ctx.strokeStyle = pinColor; ctx.globalAlpha = .55; ctx.lineWidth = 4; ctx.setLineDash([9,7]);
+  ctx.beginPath(); ctx.moveTo(W*.14, H*.86); ctx.quadraticCurveTo(W*.4, H*.62, W*.5, H*.5); ctx.stroke();
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+}
+
+/* ---- Registration success animation ---- */
+function celebrate(e){
+  const pop = $('#success-pop');
+  $('#success-title').textContent = '報名成功！';
+  $('#success-sub').textContent = e ? `「${e.title.slice(0,14)}${e.title.length>14?'…':''}」· 已通知主辦人 🎉` : '我們已通知主辦人 🎉';
+  pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show');
+  if(!reducedMotion) launchConfetti();
+  clearTimeout(pop._t); pop._t = setTimeout(()=> pop.classList.remove('show'), 2700);
+}
+function launchConfetti(){
+  const cv = $('#confetti-canvas'), ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ['#FF5A5F','#FF6B4A','#10B981','#F59E0B','#EC4899','#14B8A6','#2B4C7E'];
+  const cx = innerWidth/2, cy = innerHeight/2 - 30, parts = [];
+  for(let i=0;i<150;i++){
+    parts.push({ x:cx+(Math.random()-.5)*140, y:cy, vx:(Math.random()-.5)*12, vy:-8-Math.random()*10,
+      g:.28+Math.random()*.12, w:6+Math.random()*7, h:8+Math.random()*8,
+      rot:Math.random()*6.3, vr:(Math.random()-.5)*.4, col:colors[i%colors.length] });
+  }
+  let f = 0;
+  (function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height); f++;
+    for(const p of parts){
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vx *= .99;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0, 1 - f/125); ctx.fillStyle = p.col;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    }
+    if(f < 125) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+/* ---- Create modal ---- */
+function renderCatPicker(){
+  const wrap = $('#cat-picker'); wrap.innerHTML='';
+  for(const [key,c] of Object.entries(CATS)){
+    if(key==='all') continue;
+    const b = el('button','cat-pick');
+    b.dataset.cat=key; b.type='button';
+    b.setAttribute('aria-pressed', state.createCat===key);
+    b.innerHTML = `<span class="em">${c.em}</span><span class="lb">${c.label}</span>`;
+    b.onclick = ()=>{ state.createCat=key; renderCatPicker(); };
+    wrap.appendChild(b);
+  }
+}
+
+function submitCreate(){
+  if(!state.createCat){ toast('請先選擇活動領域', true); return; }
+  const title = $('#c-title').value.trim();
+  if(!title){ toast('請填寫活動標題', true); return; }
+  const ev = {
+    id:'new'+Date.now(), title, category:state.createCat, emoji:CATS[state.createCat].em,
+    host:{name:'凱 (你)', role:'新手主辦人', rating:5.0},
+    dateTime: $('#c-date').value.trim() || '2026/09/01 19:00',
+    location: $('#c-loc').value.trim() || '待定',
+    isOnline: /線上|online|meet|zoom/i.test($('#c-loc').value),
+    price: Math.max(0, parseInt($('#c-price').value)||0),
+    cur:1, max: Math.max(2, parseInt($('#c-max').value)||6),
+    tags:['#新活動'], desc: $('#c-desc').value.trim() || '主辦人尚未填寫詳細說明。'
+  };
+  EVENTS.unshift(ev);
+  state.cat = ev.category; state.q=''; $('#search').value='';
+  closeOverlay($('#create-overlay'));
+  renderTabs(); renderGrid();
+  document.querySelector('.layout').scrollIntoView({behavior:'smooth'});
+  toast('活動已成功發起！🎉');
+  // reset form
+  state.createCat=null; ['c-title','c-date','c-loc','c-desc'].forEach(i=>$('#'+i).value=''); $('#c-max').value=6; $('#c-price').value=0;
+}
+
+/* ---- Overlay helpers ---- */
+function openOverlay(o){ o.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeOverlay(o){ o.classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click', ev=>{ if(ev.target===o || ev.target.closest('[data-close]')) closeOverlay(o); });
+});
+document.addEventListener('keydown', ev=>{ if(ev.key==='Escape') document.querySelectorAll('.overlay.open').forEach(closeOverlay); });
+
+/* ---- Toast ---- */
+let toastT;
+function toast(msg, isErr){
+  const t=$('#toast'); $('#toast-msg').textContent=msg;
+  t.querySelector('.tk').textContent = isErr?'!':'✓';
+  t.querySelector('.tk').style.color = isErr?'var(--coral)':'var(--wealth)';
+  t.classList.add('show'); clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ---- Theme ---- */
+$('#theme-toggle').onclick = ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur==='dark' ? 'light' : (cur==='light' ? 'dark' : (matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark'));
+  document.documentElement.setAttribute('data-theme', next);
+};
+
+/* ---- Wire inputs ---- */
+$('#search').addEventListener('input', e=>{ state.q=e.target.value; renderGrid(); });
+$('#f-city').addEventListener('change', e=>{ state.city=e.target.value; renderGrid(); });
+$('#f-price').addEventListener('change', e=>{ state.price=e.target.value; renderGrid(); });
+$('#open-create').onclick = ()=>{ renderCatPicker(); openOverlay($('#create-overlay')); };
+$('#submit-create').onclick = submitCreate;
+
+/* ---- Carousel controls ---- */
+$('#car-prev').onclick = ()=> goCar(carIndex-1);
+$('#car-next').onclick = ()=> goCar(carIndex+1);
+const carEl = $('#carousel');
+carEl.addEventListener('mouseenter', ()=> clearInterval(carTimer));
+carEl.addEventListener('mouseleave', restartCarTimer);
+document.querySelector('.success-card').addEventListener('click', ()=> $('#success-pop').classList.remove('show'));
+
+/* ---- Init ---- */
+renderTabs(); buildCarousel(); renderGrid(); renderSidebar();
+</script>
